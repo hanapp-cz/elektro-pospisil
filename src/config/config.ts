@@ -1,4 +1,4 @@
-export const PHONE = "723 583 684";
+export const PHONE = "723 463 584";
 export const EMAIL = "info@elektro-pospisil.cz";
 export const ADDRESS = "Luleč 62, 683 03 Luleč";
 export const NAME = "Jiří Pospíšil";
