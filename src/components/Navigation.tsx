@@ -69,6 +69,7 @@ export const Navigation: React.FC<TProps> = () => {
         <Dialog.Content
           className={cn(
             styles.dialog,
+            "no-doc-scroll",
             "md:hidden",
             "fixed inset-0 z-80 overflow-auto",
             "p-4 bg-white",
