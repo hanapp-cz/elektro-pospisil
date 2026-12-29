@@ -9,52 +9,55 @@ import photo2 from "../../public/images/photo2.jpg";
 import photo3 from "../../public/images/photo3.jpg";
 import photo5 from "../../public/images/photo5.jpg";
 import photo6 from "../../public/images/photo6.jpg";
-import photo7 from "../../public/images/photo7.jpg";
 
 type TProps = NoChildren;
-
-type TPhotoSize = "large" | "wide" | "small";
 
 type TPhoto = {
   src: typeof photo1;
   alt: string;
-  size: TPhotoSize;
+  isFeatured?: boolean;
+  className?: string;
 };
 
-// The sizes and order fill the grid without gaps: 5 × 2 cells on desktop,
-// 2 × 5 on mobile. Adding or removing a photo means rebalancing them.
+// One featured and four small photos fill the grid without gaps, both
+// on desktop (4 × 2 cells) and on mobile (2 × 4).
 const photos: TPhoto[] = [
-  { src: photo6, alt: "Elektrikář zapojuje venkovní rozvaděč", size: "large" },
-  { src: photo1, alt: "Elektrikář osazuje krabice ve zdi", size: "small" },
-  { src: photo3, alt: "Elektrikář vede kabely pod stropem", size: "small" },
-  { src: photo7, alt: "Měření v rozvaděči při revizi", size: "small" },
-  { src: photo5, alt: "Zapojená řídicí deska", size: "small" },
-  { src: photo2, alt: "Měřicí přístroj s naměřenou hodnotou", size: "wide" },
+  {
+    src: photo6,
+    alt: "Elektrikář zapojuje venkovní rozvaděč",
+    isFeatured: true,
+  },
+  { src: photo1, alt: "Elektrikář osazuje krabice ve zdi" },
+  { src: photo3, alt: "Elektrikář vede kabely pod stropem" },
+  { src: photo5, alt: "Zapojená řídicí deska" },
+  {
+    src: photo2,
+    alt: "Měřicí přístroj s naměřenou hodnotou",
+    // keeps the whole device in the square crop
+    className: "object-right",
+  },
 ];
 
-const SIZE_STYLES: Record<TPhotoSize, string> = {
-  large: "col-span-2 row-span-2 aspect-square",
-  // on desktop the square photos in the same row set the height
-  wide: "col-span-2 aspect-[2/1] md:aspect-auto",
-  small: "aspect-square",
-};
-
-const TWO_COLUMNS = "(min-width: 1300px) 480px, (min-width: 768px) 40vw, 100vw";
-const ONE_COLUMN = "(min-width: 1300px) 240px, (min-width: 768px) 20vw, 50vw";
-
 export const PhotoGallery: React.FC<TProps> = () => (
-  <ul className="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-4">
-    {photos.map(({ src, alt, size }) => (
+  <ul className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
+    {photos.map(({ src, alt, isFeatured, className }) => (
       <li
         key={src.src}
-        className={cn("relative overflow-hidden rounded-lg", SIZE_STYLES[size])}
+        className={cn(
+          "relative aspect-square overflow-hidden rounded-lg",
+          isFeatured && "col-span-2 row-span-2"
+        )}
       >
         <Image
           src={src}
           alt={alt}
           fill
-          sizes={size === "small" ? ONE_COLUMN : TWO_COLUMNS}
-          className="object-cover"
+          sizes={
+            isFeatured
+              ? "(min-width: 1300px) 600px, (min-width: 768px) 50vw, 100vw"
+              : "(min-width: 1300px) 300px, (min-width: 768px) 25vw, 50vw"
+          }
+          className={cn("object-cover", className)}
         />
       </li>
     ))}
