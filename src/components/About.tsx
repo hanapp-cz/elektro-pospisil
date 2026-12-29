@@ -13,7 +13,7 @@ export const About: React.FC<TProps> = () => {
       className="bg-secondary text-white"
     >
       <div className="flex flex-col gap-12">
-        <div className="mx-auto max-w-[65ch] flex flex-col gap-4 leading-loose text-pretty">
+        <div className="mx-auto max-w-[60ch] flex flex-col gap-4 leading-[1.7] text-pretty">
           <p>
             Jsme dva elektrikáři, oba s více než dvacetiletou praxí. Zabýváme se
             montáží a revizemi zabezpečovacích systémů a elektroinstalací.

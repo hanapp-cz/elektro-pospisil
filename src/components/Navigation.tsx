@@ -31,7 +31,7 @@ export const Navigation: React.FC<TProps> = () => {
         className={cn(
           "flex items-center justify-between w-full gap-2 sm:gap-4",
           "relative z-100",
-          "p-4 md:p-6"
+          "content py-4 md:py-6"
         )}
       >
         <Dialog.Trigger asChild>

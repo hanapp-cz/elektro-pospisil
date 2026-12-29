@@ -30,7 +30,7 @@ export const Service: React.FC<TProps> = ({
         <Image src={image} alt={alt} width={120} className={`relative z-10`} />
         <div className={styles.blob} />
       </div>
-      <div className="text-center max-w-60">
+      <div className="text-center max-w-70">
         <p className="font-medium text-lg mb-2">{label}</p>
         <p>{description}</p>
       </div>
