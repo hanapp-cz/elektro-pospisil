@@ -19,6 +19,7 @@ export async function POST(req: Request) {
   const message = getFieldValue("message");
   const firstName = getFieldValue("firstName");
   const lastName = getFieldValue("lastName");
+  const phone = getFieldValue("phone");
 
   if (!EMAIL_PATTERN.test(email) || message === "") {
     return NextResponse.json({ error: "Invalid fields" }, { status: 400 });
@@ -61,7 +62,7 @@ export async function POST(req: Request) {
       to: process.env.EMAIL_USER,
       replyTo: email,
       subject: `Nová zpráva od ${fullName}`,
-      text: `${message}\n\nEmail: ${email}`,
+      text: `${message}\n\nEmail: ${email}${phone && `\nTelefon: ${phone}`}`,
     });
   } catch (error) {
     console.error("Error sending email:", error);
