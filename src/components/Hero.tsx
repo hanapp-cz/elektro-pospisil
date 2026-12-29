@@ -29,9 +29,9 @@ export const Hero: React.FC<TProps> = () => {
             "md:-translate-y-16"
           )}
         >
-          <h2 className="text-[clamp(2rem,10vw,2.25rem)]/[1.1] md:text-[6.5vw]/[1.2] lg:text-7xl font-bold mb-4 md:max-w-[12ch]">
+          <h1 className="text-[clamp(2rem,10vw,2.25rem)]/[1.1] md:text-[6.5vw]/[1.2] lg:text-7xl font-bold mb-4 md:max-w-[12ch]">
             Alarmy, revize, elektroinstalace
-          </h2>
+          </h1>
           <p className="mb-6 text-lg text-balance">
             {bindShortWords("Zkušení elektrikáři v Brně, Vyškově a okolí.")}
           </p>

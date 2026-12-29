@@ -32,7 +32,7 @@ export const Section: React.FC<TProps> = ({
             "grid md:grid-cols-[auto_1fr] md:grid-rows-[auto_auto_1fr] gap-x-12"
         )}
       >
-        <h3
+        <h2
           className={cn(
             "uppercase tracking-wide font-semibold mb-8 text-center",
             titleColor,
@@ -40,7 +40,7 @@ export const Section: React.FC<TProps> = ({
           )}
         >
           {section.name}
-        </h3>
+        </h2>
         <p
           className={cn(
             "text-[1.75rem]/tight md:text-4xl/tight font-semibold mb-12 max-w-[24ch] text-balance mx-auto text-center",

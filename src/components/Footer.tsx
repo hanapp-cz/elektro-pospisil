@@ -3,7 +3,9 @@ import * as React from 'react';
 import Link from 'next/link';
 
 import {
+  COMPANY_ID,
   NAME,
+  VAT_ID,
   WEB,
 } from '@/config/config';
 import { cn } from '@/utils/cn';
@@ -25,8 +27,8 @@ export const Footer: React.FC<TProps> = () => {
       <div className="content flex flex-col gap-6 sm:flex-row justify-between items-center sm:items-end">
         <div className="text-center sm:text-left">
           <p className="font-medium text-base mb-1">{NAME}</p>
-          <p>IČ: 88362817</p>
-          <p>DIČ: CZ8603304237</p>
+          <p>IČ: {COMPANY_ID}</p>
+          <p>DIČ: {VAT_ID}</p>
         </div>
 
         <nav

@@ -45,9 +45,9 @@ export const Navigation: React.FC<TProps> = () => {
           </button>
         </Dialog.Trigger>
 
-        <h1 className="w-max sm:text-lg md:text-2xl font-medium md:font-semibold relative z-1">
+        <p className="w-max sm:text-lg md:text-2xl font-medium md:font-semibold relative z-1">
           <Link href={`/`}>{NAME}</Link>
-        </h1>
+        </p>
 
         <nav className="hidden md:flex inset-0 absolute justify-center items-center">
           <NavLinks />
