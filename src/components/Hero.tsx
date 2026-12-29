@@ -35,7 +35,17 @@ export const Hero: React.FC<TProps> = () => {
           <p className="mb-6 text-lg text-balance">
             {bindShortWords("Zkušení elektrikáři v Brně, Vyškově a okolí.")}
           </p>
-          <ButtonLink href={`#${SECTIONS.services.id}`}>Naše služby</ButtonLink>
+          <div className="flex flex-wrap gap-4 justify-center md:justify-start">
+            <ButtonLink href={`#${SECTIONS.contact.id}`}>
+              Nezávazně poptat
+            </ButtonLink>
+            <ButtonLink
+              href={`#${SECTIONS.services.id}`}
+              className="bg-transparent hover:bg-secondary/10 text-secondary border border-secondary"
+            >
+              Naše služby
+            </ButtonLink>
+          </div>
         </div>
 
         <div
