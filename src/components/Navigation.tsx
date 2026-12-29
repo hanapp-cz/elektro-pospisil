@@ -37,7 +37,7 @@ export const Navigation: React.FC<TProps> = () => {
         <Dialog.Trigger asChild>
           <button
             className="relative cursor-pointer md:hidden z-200"
-            aria-label={`${isOpen ? "Otevřít" : "Zavřít"} menu navigace`}
+            aria-label={`${isOpen ? "Zavřít" : "Otevřít"} menu navigace`}
           >
             {/* touch zone for touch devices only */}
             <span className="size-12 absolute left-1/2 top-1/2 -translate-1/2 [@media(pointer:fine)]:hidden" />
