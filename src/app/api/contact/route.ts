@@ -1,8 +1,18 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+// Same pattern browsers use for <input type="email">. It allows a single
+// address only, so the auto-reply can't be sent to a list of recipients.
+const EMAIL_PATTERN =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+
 export async function POST(req: Request) {
-  const formData = await req.formData();
+  const formData = await parseFormData(req);
+
+  if (!formData) {
+    return NextResponse.json({ error: "Invalid form data" }, { status: 400 });
+  }
+
   const getFieldValue = parseValue(formData);
 
   const email = getFieldValue("email");
@@ -10,21 +20,26 @@ export async function POST(req: Request) {
   const firstName = getFieldValue("firstName");
   const lastName = getFieldValue("lastName");
 
+  if (!EMAIL_PATTERN.test(email) || message === "") {
+    return NextResponse.json({ error: "Invalid fields" }, { status: 400 });
+  }
+
   // Verify reCAPTCHA
-  const recaptcha = formData.get("g-recaptcha-response")?.toString();
-  const captchaRes = await fetch(
-    `https://www.google.com/recaptcha/api/siteverify`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: `secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${recaptcha}`,
+  try {
+    const isHuman = await verifyRecaptcha(
+      getFieldValue("g-recaptcha-response")
+    );
+
+    if (!isHuman) {
+      return NextResponse.json({ error: "reCAPTCHA failed" }, { status: 400 });
     }
-  );
+  } catch (error) {
+    console.error("Error verifying reCAPTCHA:", error);
 
-  const captchaData = await captchaRes.json();
-
-  if (!captchaData.success) {
-    return NextResponse.json({ error: "reCAPTCHA failed" }, { status: 400 });
+    return NextResponse.json(
+      { error: "reCAPTCHA unavailable" },
+      { status: 502 }
+    );
   }
 
   // Configure nodemailer
@@ -48,7 +63,15 @@ export async function POST(req: Request) {
       subject: `Nová zpráva od ${fullName}`,
       text: `${message}\n\nEmail: ${email}`,
     });
+  } catch (error) {
+    console.error("Error sending email:", error);
 
+    return NextResponse.json({ error: "Sending failed" }, { status: 502 });
+  }
+
+  // The enquiry is already delivered, so a failed auto-reply must not be
+  // reported as an error: the visitor would send the message again.
+  try {
     // Auto-respond
     await transporter.sendMail({
       from: `"Jiří Pospíšil" <${process.env.EMAIL_USER}>`,
@@ -64,15 +87,39 @@ export async function POST(req: Request) {
     `,
     });
   } catch (error) {
-    console.error("Error sending email:", error);
-
-    return NextResponse.json({ success: false });
+    console.error("Error sending auto-reply:", error);
   }
 
   return NextResponse.json({ success: true });
 }
 
 // * HELPERS
+
+const parseFormData = async (req: Request) => {
+  try {
+    return await req.formData();
+  } catch {
+    return null;
+  }
+};
+
+const verifyRecaptcha = async (token: string): Promise<boolean> => {
+  if (token === "") return false;
+
+  const response = await fetch(
+    "https://www.google.com/recaptcha/api/siteverify",
+    {
+      method: "POST",
+      body: new URLSearchParams({
+        secret: process.env.RECAPTCHA_SECRET_KEY ?? "",
+        response: token,
+      }),
+    }
+  );
+  const result = await response.json();
+
+  return result.success === true;
+};
 
 const parseValue = (formData: FormData) => (key: string) => {
   return formData.get(key)?.toString().trim() ?? "";

@@ -14,27 +14,22 @@ type TProps = NoChildren;
 
 export const ContactForm: React.FC<TProps> = () => {
   const refForm = React.useRef<HTMLFormElement>(null);
+  const refCaptcha = React.useRef<ReCAPTCHA>(null);
   const [status, setStatus] = React.useState<TStatus>("idle");
 
   const handleSubmit = async (formData: FormData) => {
-    if (status !== "idle") {
-      setStatus("idle");
-    }
-
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      body: formData,
-    });
-
-    if (!response.ok) {
-      setStatus("error");
+    if (!refCaptcha.current?.getValue()) {
+      setStatus("captchaMissing");
       return;
     }
 
-    const result = await response.json();
-    const isSuccess = result.success;
+    setStatus("pending");
+
+    const isSuccess = await sendMessage(formData);
 
     setStatus(isSuccess ? "success" : "error");
+    // a reCAPTCHA token can be verified only once, the next attempt needs a new one
+    refCaptcha.current?.reset();
 
     if (isSuccess) {
       refForm.current?.reset();
@@ -43,6 +38,11 @@ export const ContactForm: React.FC<TProps> = () => {
 
   const startAgain = () => {
     if (status !== "success") return;
+    setStatus("idle");
+  };
+
+  const clearCaptchaMessage = () => {
+    if (status !== "captchaMissing") return;
     setStatus("idle");
   };
 
@@ -81,11 +81,31 @@ export const ContactForm: React.FC<TProps> = () => {
         </FieldError>
       </FormField>
 
-      <ReCAPTCHA sitekey={RECAPTCHA_SITE_KEY} />
+      <ReCAPTCHA
+        ref={refCaptcha}
+        sitekey={RECAPTCHA_SITE_KEY}
+        onChange={clearCaptchaMessage}
+      />
       <div className="ml-1 sm:ml-0 flex flex-col sm:flex-row gap-4 sm:items-center">
-        <SubmitButton />
+        <SubmitButton isPending={status === "pending"} />
         <FormStatus status={status} />
       </div>
     </Form.Root>
   );
+};
+
+// * HELPERS
+
+const sendMessage = async (formData: FormData): Promise<boolean> => {
+  try {
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      body: formData,
+    });
+
+    return response.ok;
+  } catch {
+    // the request never reached the server, e.g. the visitor is offline
+    return false;
+  }
 };
