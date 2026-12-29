@@ -2,10 +2,11 @@
 
 import * as React from "react";
 
+import Link from "next/link";
 import { Form } from "radix-ui";
 import ReCAPTCHA from "react-google-recaptcha";
 
-import { RECAPTCHA_SITE_KEY } from "@/config/config";
+import { PRIVACY_PATH, RECAPTCHA_SITE_KEY } from "@/config/config";
 
 import { FieldError, FormField, FormStatus, SubmitButton } from "./Form";
 
@@ -137,6 +138,14 @@ export const ContactForm: React.FC<TProps> = () => {
         <SubmitButton isPending={status === "pending"} />
         <FormStatus status={status} />
       </div>
+
+      <p className="text-sm text-gray-600">
+        Jak s vašimi údaji nakládáme, popisuje{" "}
+        <Link href={PRIVACY_PATH} className="underline">
+          ochrana osobních údajů
+        </Link>
+        .
+      </p>
     </Form.Root>
   );
 };

@@ -17,7 +17,7 @@ export const NavLinks: React.FC<TProps> = ({ className, onLinkClick }) => {
     <ul className={cn("flex gap-8", className)}>
       {Object.values(SECTIONS).map((section) => (
         <li className={styles.link} key={section.id}>
-          <Link onClick={onLinkClick} href={`#${section.id}`}>
+          <Link onClick={onLinkClick} href={`/#${section.id}`}>
             {section.name}
           </Link>
         </li>

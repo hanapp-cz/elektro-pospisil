@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   COMPANY_ID,
   NAME,
+  PRIVACY_PATH,
   VAT_ID,
   WEB,
 } from '@/config/config';
@@ -37,7 +38,10 @@ export const Footer: React.FC<TProps> = () => {
           <NavLinks />
         </nav>
 
-        <Link href={"/"}>{WEB}</Link>
+        <div className="flex flex-col gap-1 items-center sm:items-end">
+          <Link href={PRIVACY_PATH}>Ochrana osobních údajů</Link>
+          <Link href={"/"}>{WEB}</Link>
+        </div>
       </div>
     </footer>
   );
