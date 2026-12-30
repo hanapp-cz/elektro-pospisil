@@ -31,13 +31,13 @@ export const Navigation: React.FC<TProps> = () => {
         className={cn(
           "flex items-center justify-between w-full gap-2 sm:gap-4",
           "relative z-100",
-          "p-4 md:p-6"
+          "content py-4 md:py-6"
         )}
       >
         <Dialog.Trigger asChild>
           <button
             className="relative cursor-pointer md:hidden z-200"
-            aria-label={`${isOpen ? "Otevřít" : "Zavřít"} menu navigace`}
+            aria-label={`${isOpen ? "Zavřít" : "Otevřít"} menu navigace`}
           >
             {/* touch zone for touch devices only */}
             <span className="size-12 absolute left-1/2 top-1/2 -translate-1/2 [@media(pointer:fine)]:hidden" />
@@ -45,9 +45,9 @@ export const Navigation: React.FC<TProps> = () => {
           </button>
         </Dialog.Trigger>
 
-        <h1 className="w-max sm:text-lg md:text-2xl font-medium md:font-semibold relative z-1">
+        <p className="w-max sm:text-lg md:text-2xl font-medium md:font-semibold relative z-1">
           <Link href={`/`}>{NAME}</Link>
-        </h1>
+        </p>
 
         <nav className="hidden md:flex inset-0 absolute justify-center items-center">
           <NavLinks />
@@ -69,6 +69,7 @@ export const Navigation: React.FC<TProps> = () => {
         <Dialog.Content
           className={cn(
             styles.dialog,
+            "no-doc-scroll",
             "md:hidden",
             "fixed inset-0 z-80 overflow-auto",
             "p-4 bg-white",

@@ -1,27 +1,24 @@
-"use client";
-
 import * as React from "react";
-import { useFormStatus } from "react-dom";
 
 import { Form } from "radix-ui";
 
 import { getButtonStyles } from "../ButtonLink";
 
-type TProps = NoChildren;
+type TProps = NoChildren & {
+  isPending: boolean;
+};
 
-export const SubmitButton: React.FC<TProps> = () => {
-  const status = useFormStatus();
-
+export const SubmitButton: React.FC<TProps> = ({ isPending }) => {
   return (
     <Form.Submit asChild>
       <button
         type="submit"
         className={getButtonStyles(
-          "py-3 px-8 text-sm min-w-36 justify-center self-start"
+          "py-3 px-8 text-sm min-w-36 justify-center self-start disabled:opacity-60 disabled:cursor-default"
         )}
-        disabled={status.pending}
+        disabled={isPending}
       >
-        {status.pending ? "Odesílání..." : "Odeslat"}
+        {isPending ? "Odesílání..." : "Odeslat"}
       </button>
     </Form.Submit>
   );

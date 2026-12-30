@@ -29,7 +29,7 @@ const services = [
     image: revize,
     alt: "dokument s razítkem",
     description:
-      "Vyhotovíme pro vás revizní zprávu na elektroinstalace, hromosvody i spotřebiče",
+      "Vyhotovíme pro vás revizní zprávu na elektroinstalace, hromosvody i spotřebiče.",
   },
 ];
 

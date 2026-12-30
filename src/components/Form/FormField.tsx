@@ -10,6 +10,7 @@ type TProps = Children & {
   label?: string;
   isRequired?: boolean;
   minLength?: number;
+  autoComplete?: React.HTMLInputAutoCompleteAttribute;
 };
 
 export const FormField: React.FC<TProps> = ({
@@ -19,13 +20,15 @@ export const FormField: React.FC<TProps> = ({
   type = "text",
   isRequired = false,
   minLength,
+  autoComplete,
 }) => {
   const inputProps = {
     type,
     minLength,
+    autoComplete,
     name: fieldName,
     required: isRequired,
-    className: "mt-1 w-full border border-gray-300 rounded-md p-2",
+    className: "mt-1 w-full border border-gray-500 rounded-md p-2",
   };
 
   const isTextArea = type === "textarea";

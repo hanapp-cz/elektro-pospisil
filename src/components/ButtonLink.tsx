@@ -12,7 +12,7 @@ const DEFAULT_STYLES = [
   "flex items-center gap-2 md:gap-3",
   "bg-secondary hover:bg-secondary/90 text-white transition-colors",
   "text-lg cursor-pointer",
-  "px-8 py-4 rounded-full",
+  "px-8 py-4 rounded-lg",
 ];
 
 export const ButtonLink: React.FC<TProps> = ({

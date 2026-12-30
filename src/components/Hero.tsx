@@ -3,6 +3,7 @@ import * as React from "react";
 import Image from "next/image";
 
 import { SECTIONS } from "@/config/config";
+import { bindShortWords } from "@/utils/bindShortWords";
 import { cn } from "@/utils/cn";
 
 import electrician from "../../public/images/electrician.png";
@@ -16,9 +17,8 @@ export const Hero: React.FC<TProps> = () => {
     <section className={cn(styles.hero, "relative pattern", "lg:min-h-[80vh]")}>
       <div
         className={cn(
-          "xl:container xl:mx-auto",
+          "content",
           "flex flex-col gap-y-12 md:flex-row items-center",
-          "md:pl-16 xl:pl-32",
           "py-16 md:py-20"
         )}
       >
@@ -26,16 +26,26 @@ export const Hero: React.FC<TProps> = () => {
           className={cn(
             "flex flex-col items-center md:items-start",
             "text-center md:text-left",
-            "md:ml-6 md:-translate-y-16"
+            "md:-translate-y-16"
           )}
         >
-          <h2 className="text-4xl md:text-[6.5vw]/[1.2] lg:text-7xl font-bold mb-4 max-w-[12ch]">
+          <h1 className="text-[clamp(2rem,10vw,2.25rem)]/[1.1] md:text-[6.5vw]/[1.2] lg:text-7xl font-bold mb-4 md:max-w-[12ch]">
             Alarmy, revize, elektroinstalace
-          </h2>
-          <p className="mb-6 ml-1 text-lg">
-            Zkušení elektrikáři v Brně, Vyškově a okolí.
+          </h1>
+          <p className="mb-6 text-lg text-balance">
+            {bindShortWords("Zkušení elektrikáři v Brně, Vyškově a okolí.")}
           </p>
-          <ButtonLink href={`#${SECTIONS.services.id}`}>Naše služby</ButtonLink>
+          <div className="flex flex-wrap gap-4 justify-center md:justify-start">
+            <ButtonLink href={`#${SECTIONS.contact.id}`}>
+              Nezávazně poptat
+            </ButtonLink>
+            <ButtonLink
+              href={`#${SECTIONS.services.id}`}
+              className="bg-transparent hover:bg-secondary/10 text-secondary border border-secondary"
+            >
+              Naše služby
+            </ButtonLink>
+          </div>
         </div>
 
         <div

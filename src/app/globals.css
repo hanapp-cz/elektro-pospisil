@@ -77,7 +77,9 @@ body {
 }
 
 /* prevent scrolling of the body, when the modal is open */
-body:has(.no-doc-scroll) {
-  overflow-y: hidden;
-  position: fixed;
+/* the menu exists only below the md breakpoint, wider screens must stay scrollable */
+@media (width < 48rem) {
+  body:has(.no-doc-scroll[data-state="open"]) {
+    overflow-y: hidden;
+  }
 }
